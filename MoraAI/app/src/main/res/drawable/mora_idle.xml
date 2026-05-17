@@ -1,0 +1,74 @@
+<!--
+    res/drawable/mora_idle.xml
+    ═══════════════════════════════════════════════════════════════════
+    PLACEHOLDER DRAWABLE — Replace with your real character PNG/GIF!
+
+    This vector draws a simple anime-face circle so the app compiles
+    and runs before you have real assets.
+
+    HOW TO REPLACE:
+    1. Add your PNG/GIF files to res/drawable/:
+       mora_idle.gif      (or .png)
+       mora_happy.png
+       mora_thinking.gif
+       mora_speaking.gif
+       mora_sleeping.png
+       mora_tapped.png
+
+    2. CharacterAnimator.kt already returns these resource names.
+       No code change needed — just drop in the files.
+
+    CHARACTER ASSET TIPS:
+    • Recommended size: 256×256 or 512×512 px PNG
+    • Use transparent background (PNG/GIF with alpha)
+    • For GIF: Coil with coil-gif decoder handles auto-play
+    • FREE RESOURCES:
+      - itch.io → search "anime sprite"
+      - OpenGameArt.org
+      - Pixabay for royalty-free illustrations
+    ═══════════════════════════════════════════════════════════════════
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="256dp"
+    android:height="256dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+
+    <!-- Head circle -->
+    <path
+        android:fillColor="#FFE8D5F5"
+        android:pathData="M128,128 m-80,0 a80,80 0 1,0 160,0 a80,80 0 1,0 -160,0"/>
+
+    <!-- Left eye -->
+    <path
+        android:fillColor="#FF5E35B1"
+        android:pathData="M100,110 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0"/>
+
+    <!-- Right eye -->
+    <path
+        android:fillColor="#FF5E35B1"
+        android:pathData="M156,110 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0"/>
+
+    <!-- Smile -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF5E35B1"
+        android:strokeWidth="5"
+        android:pathData="M108,148 Q128,168 148,148"/>
+
+    <!-- Ahoge (hair spike — anime identifier) -->
+    <path
+        android:fillColor="#FF9575CD"
+        android:pathData="M128,48 L120,75 L136,75 Z"/>
+
+    <!-- Cheek blush left -->
+    <path
+        android:fillColor="#44FF8A80"
+        android:pathData="M80,128 m-16,0 a16,8 0 1,0 32,0 a16,8 0 1,0 -32,0"/>
+
+    <!-- Cheek blush right -->
+    <path
+        android:fillColor="#44FF8A80"
+        android:pathData="M176,128 m-16,0 a16,8 0 1,0 32,0 a16,8 0 1,0 -32,0"/>
+
+</vector>

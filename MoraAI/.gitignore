@@ -1,0 +1,33 @@
+# .gitignore — Android Project
+# ═══════════════════════════════════════════════════════════════════════
+
+# CRITICAL: Never commit API keys or local config
+local.properties
+*.keystore
+*.jks
+
+# Build outputs
+/build
+/app/build
+*.apk
+*.aab
+
+# Android Studio IDE files
+/.idea
+*.iml
+.DS_Store
+
+# Gradle cache
+.gradle/
+gradle-app.setting
+
+# Kotlin / Java compiled output
+out/
+bin/
+
+# NDK
+.externalNativeBuild/
+.cxx/
+
+# Generated files
+/app/src/main/java/com/mora/ai/BuildConfig.java

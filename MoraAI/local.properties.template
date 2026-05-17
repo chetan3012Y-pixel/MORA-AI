@@ -1,0 +1,26 @@
+# local.properties
+# ═══════════════════════════════════════════════════════════════════════
+# NEVER COMMIT THIS FILE TO GIT.
+# It is already in .gitignore by default in Android Studio projects.
+# Add your API keys here — they are injected at build time via buildConfigField.
+# ═══════════════════════════════════════════════════════════════════════
+
+# Android SDK path (set by Android Studio automatically)
+sdk.dir=/Users/YOUR_USERNAME/Library/Android/sdk
+
+# ── AI API Keys ──────────────────────────────────────────────────────
+
+# OpenAI API key — get from https://platform.openai.com/api-keys
+# Format: sk-proj-... or sk-...
+OPENAI_API_KEY=sk-your-openai-key-here
+
+# Google Gemini API key — get FREE from https://aistudio.google.com/app/apikey
+GEMINI_API_KEY=your-gemini-key-here
+
+# ── Notes ────────────────────────────────────────────────────────────
+# If both keys are present, OPENAI is used by default.
+# To switch: change AIRepository.activeProvider = Provider.GEMINI
+#
+# For production builds, use Android Keystore or a secrets Gradle plugin
+# instead of storing keys in local.properties.
+# Recommended: com.google.android.libraries.mapsplatform.secrets-gradle-plugin

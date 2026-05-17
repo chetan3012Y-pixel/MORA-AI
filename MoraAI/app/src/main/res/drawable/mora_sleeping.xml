@@ -1,0 +1,45 @@
+<!-- mora_sleeping.xml — closed eyes, zzz -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="256dp" android:height="256dp"
+    android:viewportWidth="256" android:viewportHeight="256">
+
+    <!-- Head - slightly bluish tint for night/sleeping -->
+    <path android:fillColor="#FFE8EAF6"
+        android:pathData="M128,128 m-80,0 a80,80 0 1,0 160,0 a80,80 0 1,0 -160,0"/>
+
+    <!-- Left eye closed (horizontal line) -->
+    <path android:fillColor="#00000000"
+        android:strokeColor="#FF3949AB"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M88,110 L112,110"/>
+
+    <!-- Right eye closed -->
+    <path android:fillColor="#00000000"
+        android:strokeColor="#FF3949AB"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M144,110 L168,110"/>
+
+    <!-- Small content smile -->
+    <path android:fillColor="#00000000"
+        android:strokeColor="#FF3949AB"
+        android:strokeWidth="4"
+        android:pathData="M110,148 Q128,158 146,148"/>
+
+    <!-- Ahoge -->
+    <path android:fillColor="#FF7986CB"
+        android:pathData="M128,48 L120,75 L136,75 Z"/>
+
+    <!-- ZZZ text area - small z's -->
+    <path android:fillColor="#FF9FA8DA"
+        android:pathData="M170,70 L180,70 L170,80 L182,80"/>
+    <path android:fillColor="#FF9FA8DA"
+        android:pathData="M182,58 L194,58 L182,70 L196,70"/>
+
+    <!-- Soft blush (subtle while sleeping) -->
+    <path android:fillColor="#22FF8A80"
+        android:pathData="M80,128 m-14,0 a14,7 0 1,0 28,0 a14,7 0 1,0 -28,0"/>
+    <path android:fillColor="#22FF8A80"
+        android:pathData="M176,128 m-14,0 a14,7 0 1,0 28,0 a14,7 0 1,0 -28,0"/>
+</vector>

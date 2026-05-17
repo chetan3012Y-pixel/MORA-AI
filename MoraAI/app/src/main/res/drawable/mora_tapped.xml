@@ -1,0 +1,41 @@
+<!-- mora_tapped.xml — surprised/startled reaction: wide eyes, small mouth -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="256dp" android:height="256dp"
+    android:viewportWidth="256" android:viewportHeight="256">
+
+    <!-- Head — warm blush pink from surprise -->
+    <path android:fillColor="#FFFFF3E0"
+        android:pathData="M128,128 m-80,0 a80,80 0 1,0 160,0 a80,80 0 1,0 -160,0"/>
+
+    <!-- Left eye — extra wide (surprise) -->
+    <path android:fillColor="#FF4527A0"
+        android:pathData="M100,108 m-13,0 a13,13 0 1,0 26,0 a13,13 0 1,0 -26,0"/>
+    <!-- Highlight dot in left eye -->
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M94,103 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0"/>
+
+    <!-- Right eye — extra wide -->
+    <path android:fillColor="#FF4527A0"
+        android:pathData="M156,108 m-13,0 a13,13 0 1,0 26,0 a13,13 0 1,0 -26,0"/>
+    <!-- Highlight dot in right eye -->
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M150,103 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0"/>
+
+    <!-- Small "O" mouth — surprised -->
+    <path android:fillColor="#FFFF8A65"
+        android:pathData="M128,152 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0"/>
+
+    <!-- Ahoge — standing up from surprise -->
+    <path android:fillColor="#FFFF7043"
+        android:pathData="M128,40 L118,72 L138,72 Z"/>
+
+    <!-- Strong blush from being tapped -->
+    <path android:fillColor="#88FF8A80"
+        android:pathData="M76,130 m-18,0 a18,10 0 1,0 36,0 a18,10 0 1,0 -36,0"/>
+    <path android:fillColor="#88FF8A80"
+        android:pathData="M180,130 m-18,0 a18,10 0 1,0 36,0 a18,10 0 1,0 -36,0"/>
+
+    <!-- Sweat drop -->
+    <path android:fillColor="#FF64B5F6"
+        android:pathData="M170,55 Q175,65 170,72 Q165,65 170,55Z"/>
+</vector>

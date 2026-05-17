@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Main app theme — Material3, no action bar (overlay needs no action bar) -->
+    <style name="Theme.MoraAI" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/mora_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/teal_200</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/mora_primary</item>
+    </style>
+</resources>

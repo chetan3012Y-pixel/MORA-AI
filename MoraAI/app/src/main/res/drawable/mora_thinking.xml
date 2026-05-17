@@ -1,0 +1,11 @@
+<!-- mora_thinking.xml — Placeholder: one eye squinted, sweat drop -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="256dp" android:height="256dp"
+    android:viewportWidth="256" android:viewportHeight="256">
+    <path android:fillColor="#FFFFF9C4" android:pathData="M128,128 m-80,0 a80,80 0 1,0 160,0 a80,80 0 1,0 -160,0"/>
+    <path android:fillColor="#FF5E35B1" android:pathData="M100,110 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FF5E35B1" android:strokeWidth="5" android:pathData="M146,105 Q156,115 166,105"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FF5E35B1" android:strokeWidth="5" android:pathData="M108,148 Q128,160 148,148"/>
+    <path android:fillColor="#FF9575CD" android:pathData="M128,48 L120,75 L136,75 Z"/>
+    <path android:fillColor="#FF64B5F6" android:pathData="M168,60 L164,80 L172,80 Z"/>
+</vector>

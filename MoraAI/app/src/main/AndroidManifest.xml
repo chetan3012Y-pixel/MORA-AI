@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    AndroidManifest.xml
+    ═══════════════════
+    Every permission and component registration for MoraAI.
+
+    Key permissions explained:
+    • SYSTEM_ALERT_WINDOW   → Draw overlay above other apps (requires runtime grant via Settings)
+    • FOREGROUND_SERVICE    → Keep service alive in foreground with persistent notification
+    • FOREGROUND_SERVICE_SPECIAL_USE → Android 14+ specific foreground service type
+    • RECORD_AUDIO          → Microphone for speech recognition
+    • INTERNET              → Send/receive AI API calls
+
+    Key components:
+    • MainActivity          → Handles permission flow and service launch
+    • FloatingAssistantService → The persistent overlay foreground service
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         PERMISSIONS
+    ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- Draw above other apps. On Android 6+, user must manually grant
+         this in Settings > Apps > Special App Access > Display over other apps.
+         You CANNOT request this with requestPermissions() — must use Intent. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- Required to start a foreground service -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!-- Android 14+ requires declaring the specific foreground service type.
+         SPECIAL_USE requires a justification in the Play Store listing.
+         Alternatives: microphone, mediaPlayback depending on your use case. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <!-- Microphone for SpeechRecognizer.
+         Runtime permission — must be requested at runtime (Android 6+) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- AI API network calls -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Prevent system from killing service during battery optimization.
+         User must grant via Settings > Battery > Unrestricted for the app. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- Vibration for tap feedback on character -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Auto-start Mora after device reboot -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         APPLICATION
+    ═══════════════════════════════════════════════════════════════ -->
+    <application
+        android:name=".MoraApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MoraAI"
+        android:hardwareAccelerated="true">
+
+        <!-- ─────────────────────────────────────────────────────────
+             MainActivity
+             Entry point. Handles permission requests and starts the
+             floating service. Has a transparent/minimal UI since the
+             actual UI is the floating overlay.
+        ───────────────────────────────────────────────────────────── -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.MoraAI">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ─────────────────────────────────────────────────────────
+             FloatingAssistantService
+             Foreground service that hosts the WindowManager overlay.
+             foregroundServiceType="specialUse" required for Android 14+.
+
+             If your primary feature is microphone (always listening),
+             change type to "microphone" — simpler Play Store approval.
+        ───────────────────────────────────────────────────────────── -->
+        <service
+            android:name=".services.FloatingAssistantService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:stopWithTask="false">
+            <!-- stopWithTask="false" keeps service alive even if user swipes app away -->
+        </service>
+
+        <!-- ─────────────────────────────────────────────────────────
+             SettingsActivity
+             Launched from the ⚙ button inside the overlay.
+             Uses singleTop so re-tapping ⚙ doesn't stack activities.
+        ───────────────────────────────────────────────────────────── -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:label="Mora Settings" />
+
+        <!-- ─────────────────────────────────────────────────────────
+             BootReceiver
+             Restarts Mora automatically after device reboot.
+             Only fires if user previously granted overlay permission.
+        ───────────────────────────────────────────────────────────── -->
+        <receiver
+            android:name=".services.BootReceiver"
+            android:exported="true"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <!-- Huawei / OnePlus fast boot -->
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>
