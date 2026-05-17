@@ -74,6 +74,7 @@ android {
 }
 
 dependencies {
+    implementation("com.google.android.material:material:1.12.0")
     // Core Android KTX
     implementation(libs.androidx.core.ktx)
 
