@@ -1,0 +1,16 @@
+workflows:
+  android-debug:
+    name: Android Debug Build
+
+    environment:
+      vars:
+        PACKAGE_NAME: "com.mora.ai"
+
+    scripts:
+      - name: Build APK
+        script: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+    artifacts:
+      - app/build/outputs/**/*.apk
