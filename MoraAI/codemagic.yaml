@@ -14,4 +14,3 @@ workflows:
 
     artifacts:
       - app/build/outputs/**/*.apk
-
