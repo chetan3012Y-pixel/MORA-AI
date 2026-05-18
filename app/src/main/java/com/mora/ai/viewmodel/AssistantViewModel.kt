@@ -106,12 +106,26 @@ class AssistantViewModel(application: Application) : AndroidViewModel(applicatio
     private val speechManager = SpeechRecognitionManager(application)
     private val ttsManager = TextToSpeechManager(application)
 
+    private val prefs =
+    application.getSharedPreferences("mora_settings", Application.MODE_PRIVATE)
+
+    private val geminiKey =
+    prefs.getString("gemini_api_key", "") ?: ""
+
+    private val openAiKey =
+    prefs.getString("openai_api_key", "") ?: ""
+
     private val aiRepository = AIRepository(
-        openAIClient = if (BuildConfig.OPENAI_API_KEY.isNotBlank())
-            OpenAIClient(BuildConfig.OPENAI_API_KEY) else null,
-        geminiClient = if (BuildConfig.GEMINI_API_KEY.isNotBlank())
-            GeminiClient(BuildConfig.GEMINI_API_KEY) else null
-    )
+    openAIClient =
+        if (openAiKey.isNotBlank())
+            OpenAIClient(openAiKey)
+        else null,
+
+    geminiClient =
+        if (geminiKey.isNotBlank())
+            GeminiClient(geminiKey)
+        else null
+)
 
     // Sleep timer job — cancelled on any interaction
     private var sleepTimerJob: Job? = null

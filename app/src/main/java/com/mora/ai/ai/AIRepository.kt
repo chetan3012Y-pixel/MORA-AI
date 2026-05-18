@@ -32,7 +32,7 @@ class AIRepository(
     enum class Provider { OPENAI, GEMINI }
 
     // Currently active provider — change to GEMINI if using Google API
-    var activeProvider: Provider = if (openAIClient != null) Provider.OPENAI else Provider.GEMINI
+    var activeProvider: Provider = Provider.GEMINI
 
     // In-memory conversation history for context
     private val openAIHistory = mutableListOf<OpenAIClient.ChatMessage>()
